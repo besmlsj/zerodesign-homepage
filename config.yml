@@ -5,7 +5,7 @@ backend:
   repo: besmlsj/zerodesign-homepage
   branch: main
   commit_messages:
-    update: "시공사례 수정"
+    update: "포트폴리오 수정"
     uploadMedia: "사진 올림"
 
 locale: ko
@@ -16,18 +16,18 @@ public_folder: /uploads
 
 collections:
   - name: portfolio
-    label: 시공사례
+    label: 포트폴리오
     editor:
       preview: false
     files:
       - name: works
-        label: 시공사례 목록
+        label: 포트폴리오 목록
         file: works.json
         format: json
         fields:
           - name: items
-            label: 시공사례
-            label_singular: 시공사례
+            label: 포트폴리오
+            label_singular: 포트폴리오
             widget: list
             summary: "{{fields.title}}"
             hint: "위에 있는 사례가 홈페이지에 먼저 보여요. 왼쪽 손잡이를 끌어서 순서를 바꿀 수 있어요."
@@ -54,4 +54,4 @@ collections:
                 widget: list
                 required: false
                 field: {name: photo, label: 사진, widget: image}
-              - {name: link, label: 블로그 글 주소, widget: string, required: false, hint: "같은 시공사례 블로그 글이 있으면 주소를 붙여넣어요."}
+              - {name: link, label: 블로그 글 주소, widget: string, required: false, hint: "같은 내용의 블로그 글이 있으면 주소를 붙여넣어요."}

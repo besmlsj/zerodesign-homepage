@@ -437,7 +437,7 @@ footer a:hover{color:#ecebe7}
     else{a.removeAttribute('target');a.classList.add('pending');if(!a.classList.contains('action'))a.href='#contact';}
   });
 
-  // 시공사례는 works.json 에서 읽어옵니다. (관리자 페이지 /admin.html 에서 수정)
+  // 포트폴리오는 works.json 에서 읽어옵니다. (관리자 페이지 /admin.html 에서 수정)
   var CATS={kitchen:"주방",bath:"욕실",storage:"수납",whole:"전체 리모델링",etc:"기타"};
   var FALLBACK=[
     {title:"화이트 아일랜드 주방",category:"kitchen",image:"kitchen-1.jpg",tags:["화이트","아일랜드"]},
@@ -456,7 +456,7 @@ footer a:hover{color:#ecebe7}
       var label=w.size?esc(w.size):esc(CATS[w.category]||'');
       return '<a class="card" href="#works" data-i="'+i+'" data-k="'+esc(w.category)+'"><div class="card-img"><div class="ph"><img src="'+esc(src(w.image))+'" alt="'+esc(w.title)+'" loading="lazy"></div></div>'+
         '<h3>'+esc(w.title)+' <span class="py">'+label+'</span></h3><div class="tags">'+(w.location?'<span>'+esc(w.location)+'</span>':'')+(w.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></a>';
-    }).join(''):'<p class="empty">시공사례를 준비하고 있어요.</p>';
+    }).join(''):'<p class="empty">포트폴리오를 준비하고 있어요.</p>';
     var used=[];works.forEach(function(w){if(CATS[w.category]&&used.indexOf(w.category)<0)used.push(w.category)});
     filters.innerHTML='<button type="button" aria-pressed="true" data-f="all">전체</button>'+Object.keys(CATS).filter(function(k){return used.indexOf(k)>=0}).map(function(k){return '<button type="button" aria-pressed="false" data-f="'+k+'">'+CATS[k]+'</button>'}).join('');
     filters.hidden=used.length<2;
