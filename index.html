@@ -448,11 +448,15 @@ footer a:hover{color:#ecebe7}
   var grid=document.getElementById('grid'),filters=document.getElementById('filters'),works=[];
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function src(p){p=String(p||'');return p.charAt(0)==='/'&&location.protocol!=='file:'?p:p.replace(/^\//,'')}
+  // 큰 사진은 Netlify가 자동으로 줄여서 빨리 보여줘요. (실패하면 원본 사진을 보여줌)
+  var CDN=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  function fit(p,w){var s=src(p);if(!CDN||/^https?:/.test(s))return s;return '/.netlify/images?url='+encodeURIComponent(s.charAt(0)==='/'?s:'/'+s)+'&w='+w+'&q=80'}
+  document.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG'&&t.dataset.orig&&t.src.indexOf('/.netlify/images')>-1){t.src=t.dataset.orig}},true);
   function render(list){
     works=list.filter(function(w){return w&&w.title&&w.image});
     grid.innerHTML=works.length?works.map(function(w,i){
       var label=w.size?esc(w.size):esc(CATS[w.category]||'');
-      return '<a class="card" href="work.html?n='+encodeURIComponent(w.title)+'" data-i="'+i+'" data-k="'+esc(w.category)+'"><div class="card-img"><div class="ph"><img src="'+esc(src(w.image))+'" alt="'+esc(w.title)+'" loading="lazy"></div></div>'+
+      return '<a class="card" href="work.html?n='+encodeURIComponent(w.title)+'" data-i="'+i+'" data-k="'+esc(w.category)+'"><div class="card-img"><div class="ph"><img src="'+esc(fit(w.image,900))+'" data-orig="'+esc(src(w.image))+'" alt="'+esc(w.title)+'" loading="lazy"></div></div>'+
         '<h3>'+esc(w.title)+' <span class="py">'+label+'</span></h3><div class="tags">'+(w.location?'<span>'+esc(w.location)+'</span>':'')+(w.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></a>';
     }).join(''):'<p class="empty">포트폴리오를 준비하고 있어요.</p>';
     var used=[];works.forEach(function(w){if(CATS[w.category]&&used.indexOf(w.category)<0)used.push(w.category)});

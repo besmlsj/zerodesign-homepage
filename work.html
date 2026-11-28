@@ -332,6 +332,10 @@ footer a:hover{color:#ecebe7}
   var box=document.getElementById('detail');
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function src(p){p=String(p||'');return p.charAt(0)==='/'&&location.protocol!=='file:'?p:p.replace(/^\//,'')}
+  // 큰 사진은 Netlify가 자동으로 줄여서 빨리 보여줘요. (실패하면 원본 사진을 보여줌)
+  var CDN=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  function fit(p,w){var s=src(p);if(!CDN||/^https?:/.test(s))return s;return '/.netlify/images?url='+encodeURIComponent(s.charAt(0)==='/'?s:'/'+s)+'&w='+w+'&q=80'}
+  document.addEventListener('error',function(e){var t=e.target;if(t.tagName==='IMG'&&t.dataset.orig&&t.src.indexOf('/.netlify/images')>-1){t.src=t.dataset.orig}},true);
   function link(w){return 'work.html?n='+encodeURIComponent(w.title)}
   var back='<a class="back" href="./#works">← 포트폴리오 목록</a>';
   function notFound(){
@@ -352,7 +356,7 @@ footer a:hover{color:#ecebe7}
       '<div class="d-head"><div><p class="eyebrow">Portfolio</p><h1>'+esc(w.title)+'</h1>'+(meta?'<div class="d-meta">'+meta+'</div>':'')+'</div>'+
       '<div>'+(w.summary?'<p class="d-summary">'+esc(w.summary)+'</p>':'')+(tags.length?'<div class="tags" style="margin-top:14px">'+tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>':'')+'</div></div>'+
       (pics.length>1?'<p class="d-count">PHOTOS '+pics.length+'</p>':'')+
-      '<div class="d-pics">'+pics.map(function(p,k){return '<figure><img src="'+esc(src(p))+'" alt="'+esc(w.title)+' 사진 '+(k+1)+'"'+(k?' loading="lazy"':'')+'></figure>'}).join('')+'</div>'+
+      '<div class="d-pics">'+pics.map(function(p,k){return '<figure><img src="'+esc(fit(p,1800))+'" data-orig="'+esc(src(p))+'" alt="'+esc(w.title)+' 사진 '+(k+1)+'"'+(k?' loading="lazy"':'')+'></figure>'}).join('')+'</div>'+
       '<div class="d-cta"><h2>이런 공간, 우리 집에도 가능할까요?</h2><div class="acts">'+
         (/^https?:\/\//.test(w.link||'')?'<a class="btn ghost" href="'+esc(w.link)+'" target="_blank" rel="noopener">블로그에서 자세히 보기</a>':'')+
         '<a class="btn" href="./#contact">이런 공간 상담하기 <span class="arr">→</span></a></div></div>'+

@@ -5,8 +5,11 @@ backend:
   repo: besmlsj/zerodesign-homepage
   branch: main
   commit_messages:
-    update: "포트폴리오 수정"
+    create: "포트폴리오 추가: {{slug}}"
+    update: "포트폴리오 수정: {{slug}}"
+    delete: "포트폴리오 삭제: {{slug}}"
     uploadMedia: "사진 올림"
+    deleteMedia: "사진 삭제"
 
 locale: ko
 site_url: /
@@ -17,42 +20,62 @@ public_folder: /uploads
 collections:
   - name: portfolio
     label: 포트폴리오
+    label_singular: 포트폴리오
+    description: "오른쪽 위 '필터 기준'으로 주방·욕실만 골라 보고, 네모 4개 아이콘을 누르면 사진으로 볼 수 있어요."
+    folder: portfolio
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}{{second}}"
+    identifier_field: title
+    summary: "[{{category}}] {{title}}"
     editor:
       preview: false
-    files:
-      - name: works
-        label: 포트폴리오 목록
-        file: works.json
-        format: json
+    sortable_fields: [title, show.date]
+    view_filters:
+      - {label: 주방, field: category, pattern: "^주방$"}
+      - {label: 욕실, field: category, pattern: "^욕실$"}
+      - {label: 수납, field: category, pattern: "^수납$"}
+      - {label: 전체 리모델링, field: category, pattern: "^전체 리모델링$"}
+      - {label: 기타, field: category, pattern: "^기타$"}
+      - {label: 숨긴 것만, field: show.hide, pattern: "true"}
+    view_groups:
+      - {label: 공간 종류, field: category}
+    fields:
+      - {name: title, label: 제목, widget: string, hint: "예: 영통 ○○아파트 주방"}
+      - name: category
+        label: 공간 종류
+        widget: select
+        default: 주방
+        options: [주방, 욕실, 수납, 전체 리모델링, 기타]
+      - {name: image, label: 대표 사진, widget: image, hint: "목록과 상세 페이지 맨 위에 나오는 사진이에요. 가로 사진이 잘 어울려요."}
+      - {name: summary, label: 설명, widget: text, required: false, hint: "2~3줄이면 충분해요. 예: 밝은 톤 상하부장과 넉넉한 아일랜드로 동선을 정리한 주방입니다."}
+      - name: gallery
+        label: 추가 사진
+        label_singular: 사진
+        widget: list
+        required: false
+        hint: "'사진 추가'를 누를 때마다 한 장씩 올려요. 상세 페이지에서 대표 사진 아래로 차례대로 나와요."
+        field: {name: photo, label: 사진, widget: image}
+      - name: more
+        label: 더 적기
+        widget: object
+        collapsed: true
+        required: false
+        hint: "평수·지역·키워드·블로그 주소. 비워 둬도 돼요."
         fields:
-          - name: items
-            label: 포트폴리오
-            label_singular: 포트폴리오
-            widget: list
-            summary: "{{fields.title}}"
-            hint: "위에 있는 사례가 홈페이지에 먼저 보여요. 왼쪽 손잡이를 끌어서 순서를 바꿀 수 있어요."
-            fields:
-              - {name: title, label: 제목, widget: string, hint: "예: 영통 ○○아파트 주방"}
-              - name: category
-                label: 공간 종류
-                widget: select
-                default: kitchen
-                options:
-                  - {label: 주방, value: kitchen}
-                  - {label: 욕실, value: bath}
-                  - {label: 수납, value: storage}
-                  - {label: 전체 리모델링, value: whole}
-                  - {label: 기타, value: etc}
-              - {name: image, label: 대표 사진, widget: image, hint: "목록에 보이는 사진이에요. 가로 사진이 잘 어울려요."}
-              - {name: size, label: 평수, widget: string, required: false, hint: "예: 34평 (비워두면 공간 종류가 표시돼요)"}
-              - {name: location, label: 지역 또는 단지, widget: string, required: false, hint: "예: 수원 영통"}
-              - {name: tags, label: 키워드, widget: list, required: false, hint: "쉼표로 구분해서 적어요. 예: 화이트, 아일랜드"}
-              - {name: summary, label: 설명, widget: text, required: false}
-              - name: gallery
-                label: 추가 사진
-                hint: "여기 올린 사진은 상세 페이지에서 대표 사진 아래로 차례대로 나와요. 손잡이를 끌어 순서를 바꿀 수 있어요."
-                label_singular: 사진
-                widget: list
-                required: false
-                field: {name: photo, label: 사진, widget: image}
-              - {name: link, label: 블로그 글 주소, widget: string, required: false, hint: "같은 내용의 블로그 글이 있으면 주소를 붙여넣어요."}
+          - {name: size, label: 평수, widget: string, required: false, hint: "예: 34평"}
+          - {name: location, label: 지역 또는 단지, widget: string, required: false, hint: "예: 수원 영통"}
+          - {name: tags, label: 키워드, widget: list, required: false, hint: "쉼표로 구분해서 적어요. 예: 화이트, 아일랜드"}
+          - {name: link, label: 블로그 글 주소, widget: string, required: false, hint: "같은 내용의 네이버 블로그 글이 있으면 주소를 붙여넣어요."}
+      - name: show
+        label: 보이는 순서 · 숨기기
+        widget: object
+        collapsed: true
+        required: false
+        hint: "맨 앞에 고정하거나 홈페이지에서 잠시 숨길 수 있어요."
+        fields:
+          - {name: pin, label: 홈페이지 맨 앞에 고정, widget: boolean, default: false, required: false}
+          - {name: hide, label: 홈페이지에서 잠시 숨기기 (지우지 않고 안 보이게), widget: boolean, default: false, required: false}
+          - {name: date, label: 등록일, widget: datetime, required: false, hint: "최근 날짜일수록 앞쪽에 나와요. 보통은 그대로 두세요."}
