@@ -418,8 +418,6 @@ footer a:hover{color:#ecebe7}
   </div>
 </footer>
 
-<div class="modal" id="workModal" hidden></div>
-
 <a class="float-cta" data-link="talk" href="#contact" target="_blank" rel="noopener">톡톡<br>상담</a>
 
 <script>
@@ -454,7 +452,7 @@ footer a:hover{color:#ecebe7}
     works=list.filter(function(w){return w&&w.title&&w.image});
     grid.innerHTML=works.length?works.map(function(w,i){
       var label=w.size?esc(w.size):esc(CATS[w.category]||'');
-      return '<a class="card" href="#works" data-i="'+i+'" data-k="'+esc(w.category)+'"><div class="card-img"><div class="ph"><img src="'+esc(src(w.image))+'" alt="'+esc(w.title)+'" loading="lazy"></div></div>'+
+      return '<a class="card" href="work.html?n='+encodeURIComponent(w.title)+'" data-i="'+i+'" data-k="'+esc(w.category)+'"><div class="card-img"><div class="ph"><img src="'+esc(src(w.image))+'" alt="'+esc(w.title)+'" loading="lazy"></div></div>'+
         '<h3>'+esc(w.title)+' <span class="py">'+label+'</span></h3><div class="tags">'+(w.location?'<span>'+esc(w.location)+'</span>':'')+(w.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></a>';
     }).join(''):'<p class="empty">포트폴리오를 준비하고 있어요.</p>';
     var used=[];works.forEach(function(w){if(CATS[w.category]&&used.indexOf(w.category)<0)used.push(w.category)});
@@ -466,28 +464,6 @@ footer a:hover{color:#ecebe7}
     filters.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
     var f=b.dataset.f;grid.querySelectorAll('.card').forEach(function(c){c.hidden=!(f==='all'||c.dataset.k===f)});
   });
-  // 자세히 보기 창
-  var modal=document.getElementById('workModal'),lastFocus=null;
-  function openWork(w){
-    var pics=[w.image].concat((w.gallery||[]).map(function(g){return typeof g==='string'?g:g&&g.photo}).filter(Boolean));
-    var meta=[CATS[w.category],w.location,w.size].filter(Boolean).map(function(t){return '<span>'+esc(t)+'</span>'}).join('');
-    modal.innerHTML='<div class="modal-box" role="dialog" aria-modal="true" aria-label="'+esc(w.title)+'"><div class="modal-media"><img class="main" src="'+esc(src(pics[0]))+'" alt="'+esc(w.title)+'">'+
-      (pics.length>1?'<div class="thumbs">'+pics.map(function(p,i){return '<button type="button" data-src="'+esc(src(p))+'" aria-current="'+(i===0)+'" aria-label="사진 '+(i+1)+'"><img src="'+esc(src(p))+'" alt=""></button>'}).join('')+'</div>':'')+
-      '</div><div class="modal-text"><p class="eyebrow">Portfolio</p><h3>'+esc(w.title)+'</h3>'+(meta?'<div class="modal-meta">'+meta+'</div>':'')+
-      (w.summary?'<p class="summary">'+esc(w.summary)+'</p>':'')+
-      ((w.tags||[]).length?'<div class="tags">'+w.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>':'')+
-      '<div class="hero-actions" style="margin-top:8px">'+(/^https?:\/\//.test(w.link||'')?'<a class="btn ghost" href="'+esc(w.link)+'" target="_blank" rel="noopener">블로그에서 자세히 보기</a>':'')+'<a class="btn" href="#contact" data-close>이런 공간 상담하기 <span class="arr">→</span></a></div></div></div>'+
-      '<button type="button" class="modal-close" aria-label="닫기" data-close>×</button>';
-    lastFocus=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';modal.querySelector('.modal-close').focus();
-  }
-  function closeWork(){modal.hidden=true;modal.innerHTML='';document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
-  grid.addEventListener('click',function(e){var c=e.target.closest('.card');if(!c)return;e.preventDefault();openWork(works[+c.dataset.i])});
-  modal.addEventListener('click',function(e){
-    var t=e.target.closest('.thumbs button');
-    if(t){modal.querySelector('img.main').src=t.dataset.src;modal.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-current',x===t)});return}
-    if(e.target===modal||e.target.closest('[data-close]'))closeWork();
-  });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden)closeWork()});
   render(FALLBACK);
   fetch('works.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&Array.isArray(d.items))render(d.items)}).catch(function(){});
 

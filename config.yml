@@ -50,6 +50,7 @@ collections:
               - {name: summary, label: 설명, widget: text, required: false}
               - name: gallery
                 label: 추가 사진
+                hint: "여기 올린 사진은 상세 페이지에서 대표 사진 아래로 차례대로 나와요. 손잡이를 끌어 순서를 바꿀 수 있어요."
                 label_singular: 사진
                 widget: list
                 required: false
