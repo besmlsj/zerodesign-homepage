@@ -1,0 +1,57 @@
+# 제로디자인 홈페이지 관리자 설정
+# GitHub 저장소: besmlsj/zerodesign-homepage
+backend:
+  name: github
+  repo: besmlsj/zerodesign-homepage
+  branch: main
+  commit_messages:
+    update: "시공사례 수정"
+    uploadMedia: "사진 올림"
+
+locale: ko
+site_url: /
+display_url: /
+media_folder: uploads
+public_folder: /uploads
+
+collections:
+  - name: portfolio
+    label: 시공사례
+    editor:
+      preview: false
+    files:
+      - name: works
+        label: 시공사례 목록
+        file: works.json
+        format: json
+        fields:
+          - name: items
+            label: 시공사례
+            label_singular: 시공사례
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "위에 있는 사례가 홈페이지에 먼저 보여요. 왼쪽 손잡이를 끌어서 순서를 바꿀 수 있어요."
+            fields:
+              - {name: title, label: 제목, widget: string, hint: "예: 영통 ○○아파트 주방"}
+              - name: category
+                label: 공간 종류
+                widget: select
+                default: kitchen
+                options:
+                  - {label: 주방, value: kitchen}
+                  - {label: 욕실, value: bath}
+                  - {label: 수납, value: storage}
+                  - {label: 전체 리모델링, value: whole}
+                  - {label: 기타, value: etc}
+              - {name: image, label: 대표 사진, widget: image, hint: "목록에 보이는 사진이에요. 가로 사진이 잘 어울려요."}
+              - {name: size, label: 평수, widget: string, required: false, hint: "예: 34평 (비워두면 공간 종류가 표시돼요)"}
+              - {name: location, label: 지역 또는 단지, widget: string, required: false, hint: "예: 수원 영통"}
+              - {name: tags, label: 키워드, widget: list, required: false, hint: "쉼표로 구분해서 적어요. 예: 화이트, 아일랜드"}
+              - {name: summary, label: 설명, widget: text, required: false}
+              - name: gallery
+                label: 추가 사진
+                label_singular: 사진
+                widget: list
+                required: false
+                field: {name: photo, label: 사진, widget: image}
+              - {name: link, label: 블로그 글 주소, widget: string, required: false, hint: "같은 시공사례 블로그 글이 있으면 주소를 붙여넣어요."}
