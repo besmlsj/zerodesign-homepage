@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>제로디자인 × 한샘 | 부엌 · 욕실 · 수납 인테리어</title>
-<meta name="description" content="제로디자인 × 한샘. 부엌 · 욕실 · 수납 리모델링, 상담부터 시공과 사후관리까지. 전화 010-2358-1122">
+<title>제로디자인 × 한샘 | 부엌 · 욕실 · 수납 · 전체 리모델링</title>
+<meta name="description" content="제로디자인 × 한샘. 부엌 · 욕실 · 수납 · 전체 리모델링, 상담부터 시공과 사후관리까지. 전화 010-2358-1122">
 <meta property="og:title" content="제로디자인 × 한샘">
-<meta property="og:description" content="비워낸 자리에 당신의 일상을 채웁니다. 부엌 · 욕실 · 수납 리모델링">
+<meta property="og:description" content="비워낸 자리에 당신의 일상을 채웁니다. 부엌 · 욕실 · 수납 · 전체 리모델링">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%231e1d1b' stroke-width='3.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%238b6b47'/%3E%3C/svg%3E">
+<meta property="og:image" content="hero-1-kb-dark-wood.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,6 +60,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .logo .x{font-style:normal;font-weight:400;color:var(--oak);margin:0 .45em;letter-spacing:0}
 footer .logo .x{color:#c7a57e}
 @media (max-width:420px){.logo{letter-spacing:.06em;font-size:13px;gap:8px}}
+.logo-img{display:block;height:36px;width:auto}
+footer .logo-img{height:40px}
+@media (max-width:420px){.logo-img{height:28px}}
 .logo small{display:block;font-family:var(--font-body);font-weight:500;letter-spacing:.08em;font-size:11px;color:var(--muted);margin-top:-2px}
 .nav{display:flex;gap:34px;font-size:15px;font-weight:500}
 .nav a{position:relative;padding-block:4px}
@@ -88,16 +93,31 @@ footer .logo .x{color:#c7a57e}
 .ph-label{position:absolute;right:12px;top:12px;z-index:2;font-size:11px;letter-spacing:.06em;color:#fff;background:rgba(30,29,27,.55);padding:3px 9px;border-radius:999px}
 
 /* 히어로 */
-.hero{padding-block:56px 72px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:end}
-.hero h1{font-size:clamp(34px,5.2vw,64px);letter-spacing:-.01em}
-.hero h1 em{font-style:normal;position:relative;white-space:nowrap}
-.hero h1 em::before{content:"";position:absolute;left:-.12em;top:50%;width:1.05em;height:1.05em;transform:translateY(-50%);border:2px solid var(--oak);border-radius:50%;z-index:-1}
-.hero-sub{margin-top:24px;color:var(--muted);font-size:17px;max-width:34ch}
-.hero-actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
-.hero .ph{aspect-ratio:4/5;border-radius:220px 220px 0 0}
-.hero-meta{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-family:var(--font-latin);font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px}.hero .ph{aspect-ratio:1/1;border-radius:160px 160px 0 0}}
+.hero{position:relative;height:min(86vh,820px);min-height:560px;overflow:hidden;background:#2a2622;color:#fff}
+.slides,.slide{position:absolute;inset:0;margin:0}
+.slide{transform:translateX(100%);transition:transform .7s cubic-bezier(.65,0,.25,1);will-change:transform}
+.slide.on{transform:translateX(0)}
+.slide.out{transform:translateX(-100%)}
+.slide.back{transform:translateX(-100%)}
+.slide.back.out{transform:translateX(100%)}
+.slide img{width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,16,.62) 0%,rgba(20,18,16,.28) 45%,rgba(20,18,16,0) 70%),linear-gradient(0deg,rgba(20,18,16,.5),rgba(20,18,16,0) 30%)}
+.hero-copy{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+.hero .eyebrow{color:#f0d79a}
+.hero h1{margin-top:18px;font-size:clamp(34px,5.2vw,64px);letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hero-sub{margin-top:22px;color:rgba(255,255,255,.88);font-size:17px;max-width:40ch}
+.hero-actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.8)}
+.btn.line:hover{background:#fff;color:var(--ink)}
+.hero-bar{position:absolute;left:0;right:0;bottom:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--font-latin);font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.85)}
+.hero-bar .cap{font-family:var(--font-body);letter-spacing:.02em;font-size:13px;min-width:0;flex:1}
+.hero-bar .credit{flex:1;text-align:right;opacity:.75}
+.dots{display:flex;gap:8px}
+.dots button{width:28px;height:3px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;position:relative;overflow:hidden}
+.dots button[aria-selected="true"]::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:dotfill 2s linear forwards}
+@keyframes dotfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}.dots button[aria-selected="true"]::after{animation:none}}
+@media (max-width:860px){.hero{height:78svh;min-height:520px}.hero-shade{background:linear-gradient(0deg,rgba(20,18,16,.75) 0%,rgba(20,18,16,.35) 55%,rgba(20,18,16,.15) 100%)}.hero-copy{justify-content:flex-end;padding-bottom:112px}.hero-sub{font-size:15px}.hero-sub br{display:none}.hero-bar{flex-wrap:wrap}.hero-bar .cap{flex-basis:100%;order:-1}.hero-bar .credit{flex:0 0 auto}}
 
 /* 섹션 공통 */
 section{scroll-margin-top:80px}
@@ -142,6 +162,35 @@ section{scroll-margin-top:80px}
 .about-pics{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-top:32px}
 .about-pics .ph:first-child{aspect-ratio:3/4;--wall:#e1ddd5;--floor:#9b7b58;--obj:#3f3b36;--obj-w:50%}
 .about-pics .ph:last-child{aspect-ratio:3/4;align-self:end;margin-bottom:-40px;--wall:#cfc9be;--floor:#c3ab8c;--obj:#8b6b47;--obj-x:30%;--obj-w:40%;--obj-h:30%}
+.intro{text-align:center;max-width:720px;margin:0 auto}
+.intro h2{font-size:clamp(26px,3.2vw,38px);margin-top:12px}
+.intro-lead{margin:22px auto 0;color:#3b3935;font-size:16px;line-height:1.85}
+.btn.pill{margin-top:30px;padding:12px 30px;font-family:var(--font-latin);font-size:13px;font-weight:600;letter-spacing:.06em}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px;margin:72px auto 0;padding-top:44px;border-top:1px solid var(--line)}
+.num{text-align:center;padding:4px 12px}
+.num+.num{border-left:1px solid var(--line)}
+.num b{display:block;font-family:var(--font-latin);font-weight:800;font-size:clamp(30px,4.4vw,46px);line-height:1.1;letter-spacing:-.01em}
+.num span{display:block;margin-top:10px;font-size:14px;color:#3b3935}
+.num small{display:block;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.reviews{margin-top:64px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.rv-track{display:flex;gap:24px;width:max-content;animation:rv 110s linear infinite}
+.reviews:hover .rv-track{animation-play-state:paused}
+@keyframes rv{to{transform:translateX(calc(-50% - 12px))}}
+.rv{flex:0 0 340px;background:var(--paper);border:1px solid #e2dfd8;padding:30px 30px 26px;display:flex;flex-direction:column;min-height:260px}
+.rv .st{color:#E9B52C;letter-spacing:.12em;font-size:17px}
+.rv .st i{font-style:normal;color:#d9d5cc}
+.rv p{margin:20px 0 0;font-size:14.5px;line-height:1.8;color:#3b3935;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rv .who{margin-top:auto;padding-top:22px;font-size:13px;color:var(--muted)}
+.rv-cta{text-align:center;margin-top:44px}
+.rv.pm{min-height:200px}
+.nums-note{display:none;text-align:center;margin-top:14px;font-size:11.5px;color:var(--muted)}
+@media (max-width:860px){.num small{display:none}.nums-note{display:block}}
+.rv.pm .no{font-family:var(--font-latin);font-weight:800;font-size:13px;letter-spacing:.14em;color:#E0A81E}
+.rv.pm h3{margin-top:18px;font-size:20px}
+.rv.pm p{margin-top:12px}
+.rv-cta .btn.pill{margin-top:0}
+@media (prefers-reduced-motion:reduce){.rv-track{animation:none}.reviews{overflow-x:auto}}
+@media (max-width:860px){.pc{display:none}.nums{margin-top:52px;padding-top:32px}.num span{font-size:12px}.rv{flex-basis:270px;padding:24px;min-height:230px}}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr;gap:20px}.about-pics .ph:last-child{margin-bottom:0}}
 
 /* 가치 */
@@ -187,7 +236,7 @@ textarea{resize:vertical;min-height:90px}
 @media (max-width:520px){.row{grid-template-columns:1fr}form{padding:22px}}
 
 /* 마무리 띠 */
-.band{background:linear-gradient(rgba(34,33,31,.55),rgba(34,33,31,.55)),url(band.jpg) center/cover,var(--night);color:var(--paper);text-align:center;padding-block:110px}
+.band{background:linear-gradient(rgba(34,33,31,.55),rgba(34,33,31,.55)),url(band-dressroom.jpg) center 60%/cover,var(--night);color:var(--paper);text-align:center;padding-block:110px}
 .band .big{font-family:var(--font-latin);font-weight:800;font-size:clamp(30px,6vw,76px);letter-spacing:-.02em;line-height:1}
 .band p{margin-top:16px;font-size:16px;opacity:.9}
 .band .btn{margin-top:28px}
@@ -250,10 +299,7 @@ footer a:hover{color:#ecebe7}
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="제로디자인 홈">
-      <span class="logo-mark" aria-hidden="true"></span>
-      <span>ZERO DESIGN<i class="x">×</i>HANSSEM<small>제로디자인 × 한샘</small></span>
-    </a>
+    <a class="logo" href="#top" aria-label="제로디자인 홈"><img class="logo-img" src="logo-zerodesign.svg" alt="ZERO DESIGN × HANSSEM 제로디자인" width="684" height="96"></a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#about">제로디자인</a>
       <a href="#works">포트폴리오</a>
@@ -274,21 +320,29 @@ footer a:hover{color:#ecebe7}
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Kitchen · Bath · Storage</p>
-        <h1 style="margin-top:18px">비워낸 자리에<br><em>당신의 일상</em>을<br>채웁니다.</h1>
-        <p class="hero-sub">부엌 · 욕실 · 수납 리모델링, 상담부터 시공까지. 제로디자인은 군더더기를 덜어내고 사는 사람에게 꼭 맞는 공간을 만듭니다.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#contact">무료 상담 신청 <span class="arr">→</span></a>
-          <a class="btn ghost" href="#works">포트폴리오 보기</a>
-        </div>
+  <section class="hero" aria-label="2026 한샘 신제품">
+    <div class="slides" id="slides">
+      <figure class="slide on" data-cap="키친바흐 · 다크 우드"><img src="hero-1-kb-dark-wood.jpg" alt="다크 우드 키큰장과 스톤 아일랜드가 있는 주방" style="object-position:60% 50%"></figure>
+      <figure class="slide" data-cap="키친바흐 · 빌트인 키친"><img src="hero-2-kb-builtin.jpg" alt="오크 수납장과 빌트인 가전이 있는 주방" style="object-position:50% 50%" loading="lazy"></figure>
+      <figure class="slide" data-cap="2026 유로 · 우드 수납 벽"><img src="hero-3-oak-living.jpg" alt="오크 수납 벽과 천장이 이어진 거실" style="object-position:50% 50%" loading="lazy"></figure>
+      <figure class="slide" data-cap="시그니처 현관장 · 오픈 수납"><img src="hero-4-entry-shoe-wall.jpg" alt="조명이 들어간 오픈 신발장이 있는 현관" style="object-position:50% 45%" loading="lazy"></figure>
+      <figure class="slide" data-cap="시그니처 드레스룸 · 수납 디테일"><img src="hero-5-dressroom-detail.jpg" alt="가방과 액세서리를 정리한 드레스룸 서랍" style="object-position:50% 45%" loading="lazy"></figure>
+      <figure class="slide" data-cap="시그니처 현관장"><img src="hero-6-entry-white.jpg" alt="화이트 도어로 정돈된 현관 수납장" style="object-position:50% 50%" loading="lazy"></figure>
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Kitchen · Bath · Storage · Remodeling</p>
+      <h1>비워낸 자리에<br>당신의 일상을<br>채웁니다.</h1>
+      <p class="hero-sub">부엌 · 욕실 · 수납 · 전체 리모델링, 상담부터 시공까지. <br>군더더기를 덜어내고 사는 사람에게 꼭 맞는 공간을 만듭니다.</p>
+      <div class="hero-actions">
+        <a class="btn light" href="#contact">무료 상담 신청 <span class="arr">→</span></a>
+        <a class="btn line" href="#works">포트폴리오 보기</a>
       </div>
-      <div>
-        <div class="ph"><img src="hero-dark.jpg" alt="짙은 우드 벽면과 스톤 아일랜드가 있는 주방을 걸어가는 사람" style="object-position:43% 50%"></div>
-        <div class="hero-meta"><span>Kitchen — 다크 우드 &amp; 스톤 아일랜드</span><span>2026</span></div>
-      </div>
+    </div>
+    <div class="wrap hero-bar">
+      <span class="cap" id="heroCap">키친바흐 · 다크 우드</span>
+      <div class="dots" id="heroDots" role="tablist" aria-label="사진 넘기기"></div>
+      <span class="credit" aria-hidden="true"></span>
     </div>
   </section>
 
@@ -309,28 +363,35 @@ footer a:hover{color:#ecebe7}
   <section class="stats" aria-label="제로디자인의 약속">
     <div class="wrap">
       <div class="stat"><b class="word">한샘 정품 자재</b><span>제로디자인 × 한샘 협업</span></div>
-      <div class="stat"><b class="word">부엌 · 욕실 · 수납</b><span>한 곳에서 상담하고 시공합니다</span></div>
+      <div class="stat"><b class="word">부엌 · 욕실 · 수납 · 전체 리모델링</b><span>한 곳에서 상담하고 시공합니다</span></div>
       <div class="stat"><b class="word">상담부터 사후관리까지</b><span>담당 디자이너가 끝까지 함께합니다</span></div>
     </div>
   </section>
 
   <section class="about sec" id="about">
     <div class="wrap">
-      <div class="about-grid">
-        <div>
-          <div class="zero" aria-hidden="true">0</div>
-          <p class="eyebrow" style="margin-top:28px">About Zero Design</p>
-          <h2>모든 공간은<br>0에서 시작합니다</h2>
-          <div class="about-body">
-            <p>유행을 덧칠하기보다 먼저 비워냅니다. 집에서 보내는 하루, 가게를 찾는 손님의 동선처럼 공간을 쓰는 방식을 들여다보는 데서 설계를 시작합니다.</p>
-            <p>필요한 것만 남긴 자리에 좋은 자재와 정확한 마감을 더해, 오래 지나도 질리지 않는 공간을 만듭니다.</p>
-          </div>
-        </div>
-        <div class="about-pics">
-          <div class="ph"><img src="about-1.jpg" alt="창가 쪽으로 길게 놓인 아일랜드 주방" loading="lazy"></div>
-          <div class="ph"><img src="about-2.jpg" alt="대리석 벽과 화이트 세면대가 있는 욕실" loading="lazy"></div>
-        </div>
+      <div class="intro">
+        <p class="eyebrow">About Zero Design</p>
+        <h2>모든 공간은 0에서 시작합니다</h2>
+        <p class="intro-lead">유행을 덧칠하기보다 먼저 비워냅니다. 생활 동선과 수납부터 들여다보고, <br class="pc">한샘 정품 자재와 정확한 마감으로 오래 지나도 질리지 않는 공간을 만듭니다.</p>
+        <a class="btn ghost pill" href="https://blog.naver.com/hanssem-zero" target="_blank" rel="noopener">MORE</a>
       </div>
+
+      <!-- ===== 숫자 3개 : 굵은 숫자와 아래 설명만 바꾸면 됩니다 ===== -->
+      <div class="nums">
+        <div class="num"><b>9</b><span>디자이너</span><small>현재 기준</small></div>
+        <div class="num"><b>2,785</b><span>실상담 건</span><small>25년 1월부터 현재 기준</small></div>
+        <div class="num"><b>573</b><span>프로젝트 현장</span><small>25년 1월부터 현재 기준</small></div>
+      </div>
+      <p class="nums-note">상담·현장 건수는 25년 1월부터 현재 기준</p>
+    </div>
+
+    <!-- ===== 고객 후기 : 아래 REVIEWS 목록(스크립트)에서 고칩니다 ===== -->
+    <div class="reviews" aria-label="고객 후기">
+      <div class="rv-track" id="rvTrack"></div>
+    </div>
+    <div class="wrap">
+      <div class="rv-cta"><a class="btn ghost pill" data-link="review" href="https://m.place.naver.com/place/1280377062/review/visitor" target="_blank" rel="noopener">LEAVE A REVIEW</a></div>
 
       <div class="values">
         <div class="value"><div class="ic" aria-hidden="true"></div><h3>덜어내는 설계</h3><p>생활 동선과 수납을 먼저 정리하고, 꼭 필요한 요소만 남깁니다.</p></div>
@@ -368,12 +429,12 @@ footer a:hover{color:#ecebe7}
         <p class="contact-note">전화가 어려우시면 네이버 톡톡으로 편하게 남겨주세요. 쇼룸 방문은 네이버 예약으로 시간을 잡아드립니다.</p>
       </div>
       <div class="actions-list">
-        <a class="action talk" data-link="talk" href="tel:010-2358-1122" target="_blank" rel="noopener">
+        <a class="action talk" data-link="talk" href="https://talk.naver.com/WBLVVU2" target="_blank" rel="noopener">
           <span class="ico" aria-hidden="true">TALK</span>
           <span><h3>네이버 톡톡 상담</h3><p>사진과 평수를 보내주시면 빠르게 답변드려요.</p><span class="soon">톡톡 준비 중이에요. 전화로 문의해 주세요.</span></span>
           <span class="go" aria-hidden="true">→</span>
         </a>
-        <a class="action book" data-link="booking" href="tel:010-2358-1122" target="_blank" rel="noopener">
+        <a class="action book" data-link="booking" href="https://booking.naver.com/booking/6/bizes/1351244" target="_blank" rel="noopener">
           <span class="ico" aria-hidden="true">BOOK</span>
           <span><h3>네이버 방문 예약</h3><p>원하는 날짜에 쇼룸 상담을 예약하세요.</p><span class="soon">예약 준비 중이에요. 전화로 문의해 주세요.</span></span>
           <span class="go" aria-hidden="true">→</span>
@@ -381,6 +442,11 @@ footer a:hover{color:#ecebe7}
         <a class="action" href="tel:010-2358-1122">
           <span class="ico" aria-hidden="true">CALL</span>
           <span><h3>전화 상담</h3><p>010-2358-1122</p></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="action" data-link="place" href="https://m.place.naver.com/place/1280377062/home" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">MAP</span>
+          <span><h3>오시는 길</h3><p>경기도 수원시 권선구 곡선로49번길 39-4, 1층 · 네이버 지도에서 보기</p></span>
           <span class="go" aria-hidden="true">→</span>
         </a>
       </div>
@@ -392,7 +458,7 @@ footer a:hover{color:#ecebe7}
       <p class="eyebrow" style="color:#e9d8c2;margin-bottom:14px">Zero Design × Hanssem</p>
       <p class="big">Start from Zero.</p>
       <p>처음부터 다시, 나에게 맞게.</p>
-      <a class="btn light" data-link="booking" href="#contact" target="_blank" rel="noopener">방문 상담 예약하기 <span class="arr">→</span></a>
+      <a class="btn light" data-link="booking" href="https://booking.naver.com/booking/6/bizes/1351244" target="_blank" rel="noopener">방문 상담 예약하기 <span class="arr">→</span></a>
     </div>
   </section>
 </main>
@@ -401,32 +467,33 @@ footer a:hover{color:#ecebe7}
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span><span>ZERO DESIGN<i class="x">×</i>HANSSEM</span></a>
-        <p style="margin-top:16px;max-width:36ch">제로디자인과 한샘이 함께 만드는 부엌 · 욕실 · 수납 인테리어</p>
+        <a class="logo" href="#top" aria-label="제로디자인 홈"><img class="logo-img" src="logo-zerodesign-dark.svg" alt="ZERO DESIGN × HANSSEM 제로디자인" width="684" height="96"></a>
+        <p style="margin-top:16px;max-width:36ch">제로디자인과 한샘이 함께 만드는 부엌 · 욕실 · 수납 · 전체 리모델링</p>
       </div>
       <div>
         <h4>Contact</h4>
-        <ul><li><a href="tel:010-2358-1122">전화 010-2358-1122</a></li><li><a data-link="talk" href="#contact" target="_blank" rel="noopener">네이버 톡톡 상담</a></li><li><a data-link="booking" href="#contact" target="_blank" rel="noopener">네이버 방문 예약</a></li></ul>
+        <ul><li><a href="tel:010-2358-1122">전화 010-2358-1122</a></li><li><a data-link="talk" href="https://talk.naver.com/WBLVVU2" target="_blank" rel="noopener">네이버 톡톡 상담</a></li><li><a data-link="booking" href="https://booking.naver.com/booking/6/bizes/1351244" target="_blank" rel="noopener">네이버 방문 예약</a></li></ul>
       </div>
       <div>
         <h4>Follow</h4>
         <ul><li><a href="https://blog.naver.com/hanssem-zero" target="_blank" rel="noopener">네이버 블로그</a></li></ul>
       </div>
     </div>
-    <p class="biz"><span>상호 제로디자인</span><span>대표 홍은혜</span><span>사업자등록번호 636-15-02475</span><span>전화 <a href="tel:010-2358-1122">010-2358-1122</a></span><span>주소 경기도 수원시 권선구 곡선로49번길 39-4, 1층 (곡반정동)</span></p>
+    <p class="biz"><span>상호 제로디자인</span><span>대표 홍은혜</span><span>사업자등록번호 636-15-02475</span><span>전화 <a href="tel:010-2358-1122">010-2358-1122</a></span><span>주소 <a data-link="place" href="https://m.place.naver.com/place/1280377062/home" target="_blank" rel="noopener">경기도 수원시 권선구 곡선로49번길 39-4, 1층 (곡반정동)</a></span></p>
     <div class="copy"><span>© 2026 ZERO DESIGN. All rights reserved.</span><span>제로디자인 × 한샘</span></div>
   </div>
 </footer>
 
-<a class="float-cta" data-link="talk" href="#contact" target="_blank" rel="noopener">톡톡<br>상담</a>
+<a class="float-cta" data-link="talk" href="https://talk.naver.com/WBLVVU2" target="_blank" rel="noopener">톡톡<br>상담</a>
 
 <script>
 (function(){
   // ===== 네이버 톡톡 · 예약 주소 =====
   // 주소가 생기면 아래 따옴표 안의 글자를 지우고 주소를 붙여넣으세요. (https:// 로 시작)
   var LINKS={
-    talk:"톡톡주소를_여기에",     // 예: https://talk.naver.com/...
-    booking:"예약주소를_여기에"   // 예: https://booking.naver.com/...
+    talk:"https://talk.naver.com/WBLVVU2",
+    booking:"https://booking.naver.com/booking/6/bizes/1351244",
+    place:"https://m.place.naver.com/place/1280377062/home"
   };
   // ==================================
   document.querySelectorAll('[data-link]').forEach(function(a){
@@ -445,6 +512,64 @@ footer a:hover{color:#ecebe7}
     {title:"월넛 포인트 욕실",category:"bath",image:"bath-3.jpg",tags:["월넛","핑크 베이지"]},
     {title:"거실 책장 수납",category:"storage",image:"storage-2.jpg",tags:["원목","벽면 수납"]}
   ];
+
+
+  // ===== 첫 화면 사진 슬라이드 (2초마다 옆으로 넘어감, 휴대폰은 손가락으로 밀어도 됨) =====
+  var slides=[].slice.call(document.querySelectorAll('#slides .slide')),dots=document.getElementById('heroDots'),cap=document.getElementById('heroCap'),cur=0,timer,busy=false;
+  if(slides.length&&dots){
+    dots.innerHTML=slides.map(function(sl,i){return '<button type="button" role="tab" aria-label="'+(i+1)+'번째 사진" aria-selected="'+(i===0)+'"></button>'}).join('');
+    function dot(i,on){var b=dots.children[i],c=b.cloneNode(true);c.setAttribute('aria-selected',on);c.onclick=function(){go(i)};dots.replaceChild(c,b)}
+    function go(i,dir){
+      i=(i+slides.length)%slides.length;if(i===cur||busy)return;busy=true;
+      var back=dir!==undefined?dir<0:i<cur,from=slides[cur],to=slides[i];
+      to.querySelector('img').loading='eager';slides[(i+1)%slides.length].querySelector('img').loading='eager';
+      to.style.transition='none';to.className='slide'+(back?' back':'');void to.offsetWidth;to.style.transition='';
+      to.classList.add('on');from.classList.remove('on');from.classList.add('out');if(back)from.classList.add('back');
+      setTimeout(function(){from.style.transition='none';from.className='slide';void from.offsetWidth;from.style.transition='';busy=false},750);
+      dot(cur,false);dot(i,true);cur=i;cap.textContent=to.dataset.cap;restart();
+    }
+    function restart(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(function(){go(cur+1,1)},2000)}
+    for(var di=0;di<slides.length;di++)dot(di,di===0);
+    var hero=document.querySelector('.hero'),sx=null;
+    hero.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    hero.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>45)go(cur+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
+    if(slides[1])slides[1].querySelector('img').loading='eager';
+    restart();
+  }
+  // ===== 고객 후기 (네이버 리뷰에서 골라 붙여넣기) =====
+  // 실제 고객 후기만 넣어 주세요. 비어 있으면 아래 '약속' 카드가 대신 보입니다.
+  // 예) {stars:5,text:"후기 내용",name:"김OO 님"},
+  var REVIEWS=[
+    {stars:5,text:"상담부터 시공 과정까지 정말 꼼꼼하게 챙겨주셔서 후기 남겨요! 인테리어 준비하면서 여러 업체를 비교해 봤는데, 담당 팀장님은 확실히 다른 게 느껴지더라고요. 공간 이해도도 높고, 제 요구사항뿐만 아니라 실시공 가능 여부나 예산에 맞춘 합리적인 대안까지 세심하게 맞춰주셨어요. 덕분에 결과물도 기대 이상으로 완벽하고 만족스럽습니다! 여러 곳 비교해 보고 결정하길 정말 잘했네요.",name:"김OO 님"},
+    {stars:5,text:"곰팡이 가득하고 찐내 가득하던 공간이 이렇게 탈바꿈되리라곤 상상도 못했는데 많은 회의와 논의 끝에 팀장님의 안목이 제대로 발휘되는 순간이었어요!! ^^ 진행하면서 한 번도 불만인 적 없었고 제 의견 반영 잘해주셔서 좋았어요. 예산까지 고려해 추천도 잘해주시고 너무너무 만족입니다.",name:"이OO 님"},
+    {stars:5,text:"전체 공사 상담받고 진행했습니다~! 처음부터 끝까지 공사에 대해 너무 신경 써주셔서 저희가 마음 놓고 맡길 수 있었습니다~! 합리적인 가격, 디테일한 공사 구성까지 정말 100% 만족했습니다. 저희 부모님 댁도 잘 부탁드리겠습니다^^",name:"박OO 님"},
+    {stars:5,text:"여러 업체 상담해보고 비교한 끝에 맡겼는데, 원하는 부분을 꼼꼼하게 반영해주시고 예산까지 고려해서 진행해주셔서 정말 만족스러웠어요. 상담부터 시공까지 세심하게 신경 써주신 게 느껴졌고, 결과도 기대했던 것보다 훨씬 마음에 들어서 맡기길 잘했다는 생각이 듭니다 :)",name:"최OO 님"},
+    {stars:5,text:"인테리어가 처음이라 걱정도 많았는데 하나하나 설명해주시고 가능한 방법을 같이 찾아주셔서 편하게 진행했어요. 여러 군데 비교하고 선택했는데 실제 결과까지 만족스러워서 좋은 선택이었다고 생각합니다.",name:"정OO 님"},
+    {stars:5,text:"인테리어 업체 여러 곳 상담받아보고 비교하다가 최종 계약했어요. 원하는 디자인만 듣는 게 아니라 공간 활용, 예산, 실제 시공 가능 여부까지 하나씩 짚어주시고 대안도 같이 제안해주셔서 믿음이 가더라고요. 설명도 구체적이고 이해하기 편했습니다.",name:"강OO 님"},
+    {stars:5,text:"인테리어가 처음이라 잘 모르는 상태로 방문했는데, 하나하나 자세하고 천천히 설명해주셔서 이해하기도 정말 쉬웠어요 :) 무엇보다 저희 예산에 맞춰 필요한 부분과 추천해주실 부분을 잘 구성해주셔서 부담 없이 상담받을 수 있었습니다. 친절하고 꼼꼼하게 상담해주셔서 감사합니다!!",name:"조OO 님"},
+    {stars:5,text:"여러 인테리어 업체 비교해보고 맡겼는데 공사까지 끝나고 나니 잘 선택했다 싶어요ㅎㅎ 상담 때 원하는 분위기부터 예산, 공간 활용까지 꼼꼼하게 반영해주시고 비용이 많이 드는 부분은 현실적인 대안도 제안해주셨어요. 시공 설명도 전문적이었고 결과도 만족스럽습니다~",name:"윤OO 님"},
+    {stars:5,text:"제가 좀 깐깐해서 한샘 여러 군데에서 상담받았는데 팀장님이 가장 마음에 들었습니다. 친절하시고 전문가다운 설명과 멀리 안성까지 상담 와주셔서 너무 감사했습니다. 진심으로 인테리어 해주셔서 감사합니다! 다른 분들께도 적극 추천드려요~!",name:"장OO 님"},
+    {stars:5,text:"부엌 시공했습니다~ 담당 실장님이 오셔서 실측도 해주시고 내부도 도면으로 보여주셔서 좋았습니다~ 넘 친절하고 꼼꼼히 해주셔서 리뷰 남겨요. 다음에 인테리어 하게 되면 다시 한번 한샘에서 하고 싶어요~!",name:"한OO 님"},
+    {stars:5,text:"오랜만에 보여주는 집 갔는데 새로웠어요. 우리 집 리모델링한 지 오래돼서 요즘 트렌드가 궁금했는데 잘 구경하고 왔어요. 한샘이 한 거라 그런지 깔끔하고 견고하고 군더더기 없이 좋은 게 탐나더라고요. 같이 간 지인은 상담 예약도 했는데 나도 고민이 되네요.",name:"임OO 님"}
+  ];
+  // ===== 제로디자인의 약속 (후기가 없을 때 보이는 카드) =====
+  var PROMISES=[
+    {no:"01",title:"담당 디자이너 1:1",text:"첫 상담부터 실측, 시공, 입주 후까지 한 사람이 끝까지 챙깁니다."},
+    {no:"02",title:"한샘 정품 자재",text:"제로디자인 × 한샘. 믿을 수 있는 정품 자재로 설계하고 시공합니다."},
+    {no:"03",title:"투명한 견적",text:"자재와 공정을 견적서에 모두 적어, 무엇에 얼마가 드는지 한눈에 보여 드립니다."},
+    {no:"04",title:"생활 동선부터 설계",text:"유행보다 먼저 우리 집의 하루를 들여다보고, 수납과 동선을 정리합니다."},
+    {no:"05",title:"부엌부터 전체 리모델링까지",text:"부엌 · 욕실 · 수납 · 전체 리모델링을 한 곳에서 상담하고 시공합니다."},
+    {no:"06",title:"끝까지 책임지는 사후관리",text:"입주 후에도 연락 주시면 담당 디자이너가 다시 찾아갑니다."}
+  ];
+  // ==================================
+  var rvTrack=document.getElementById('rvTrack');
+  if(rvTrack){
+    // 후기가 5개보다 적으면 후기 뒤에 '약속' 카드를 이어서 보여줍니다.
+    var rvHtml=REVIEWS.map(function(r){var n=Math.max(0,Math.min(5,r.stars|0));
+      return '<article class="rv"><div class="st" aria-label="별점 '+n+'점">'+'★'.repeat(n)+'<i>'+'★'.repeat(5-n)+'</i></div><p>“'+esc(r.text)+'”</p><div class="who">'+esc(r.name)+'</div></article>'}).join('')
+      +(REVIEWS.length>=5?'':PROMISES.map(function(r){return '<article class="rv pm"><div class="no">'+esc(r.no)+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.text)+'</p></article>'}).join(''));
+    rvTrack.innerHTML=rvHtml+rvHtml.replace(/<article class="rv/g,'<article aria-hidden="true" class="rv');
+  }
   var grid=document.getElementById('grid'),filters=document.getElementById('filters'),works=[];
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function src(p){p=String(p||'');return p.charAt(0)==='/'&&location.protocol!=='file:'?p:p.replace(/^\//,'')}
