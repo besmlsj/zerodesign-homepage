@@ -380,7 +380,7 @@ footer a:hover{color:#ecebe7}
       <!-- ===== 숫자 3개 : 굵은 숫자와 아래 설명만 바꾸면 됩니다 ===== -->
       <div class="nums">
         <div class="num"><b>9</b><span>디자이너</span><small>현재 기준</small></div>
-        <div class="num"><b>2,785</b><span>실상담 건</span><small>25년 1월부터 현재 기준</small></div>
+        <div class="num"><b data-base="2785" data-from="2026-12-02" data-per-day="3">2,785</b><span>실상담 건</span><small>25년 1월부터 현재 기준</small></div>
         <div class="num"><b>573</b><span>프로젝트 현장</span><small>25년 1월부터 현재 기준</small></div>
       </div>
       <p class="nums-note">상담·현장 건수는 25년 1월부터 현재 기준</p>
@@ -513,6 +513,16 @@ footer a:hover{color:#ecebe7}
     {title:"거실 책장 수납",category:"storage",image:"storage-2.jpg",tags:["원목","벽면 수납"]}
   ];
 
+
+  // ===== 숫자 자동 증가 =====
+  // data-base: 기준 숫자, data-from: 기준 날짜, data-per-day: 하루에 늘어나는 수
+  // 실제 숫자로 다시 맞추고 싶으면 data-base 와 data-from 만 바꾸면 됩니다.
+  document.querySelectorAll('[data-base][data-from]').forEach(function(el){
+    var p=el.dataset.from.split('-'),from=Date.UTC(+p[0],+p[1]-1,+p[2]);
+    var now=new Date(Date.now()+9*3600000),today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
+    var days=Math.max(0,Math.floor((today-from)/86400000));
+    el.textContent=(+el.dataset.base+days*(+el.dataset.perDay||0)).toLocaleString('ko-KR');
+  });
 
   // ===== 첫 화면 사진 슬라이드 (2초마다 옆으로 넘어감, 휴대폰은 손가락으로 밀어도 됨) =====
   var slides=[].slice.call(document.querySelectorAll('#slides .slide')),dots=document.getElementById('heroDots'),cap=document.getElementById('heroCap'),cur=0,timer,busy=false;
