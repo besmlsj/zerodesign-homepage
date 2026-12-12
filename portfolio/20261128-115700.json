@@ -1,9 +1,22 @@
 {
-  "title": "오크 다이닝 주방",
+  "title": "수원 주공뉴타운",
   "category": "주방",
-  "image": "kitchen-2.jpg",
-  "summary": "스톤 아일랜드에 원목 식탁을 이어 붙인 다이닝 주방입니다.",
-  "gallery": [],
+  "image": "/uploads/4-13-.jpg",
+  "summary": "",
+  "gallery": [
+    "/uploads/4-1-.jpg",
+    "/uploads/4-3-.jpg",
+    "/uploads/4-4-.jpg",
+    "/uploads/4-13-.jpg",
+    "/uploads/4-15-.jpg",
+    "/uploads/4-7-.jpg",
+    "/uploads/4-14-.jpg",
+    "/uploads/4-8-.jpg",
+    "/uploads/4-12-.jpg",
+    "/uploads/4-2-.jpg",
+    "/uploads/4-6-.jpg",
+    "/uploads/4-9-.jpg"
+  ],
   "more": {
     "size": "",
     "location": "",
