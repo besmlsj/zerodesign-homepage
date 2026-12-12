@@ -132,6 +132,8 @@ section{scroll-margin-top:96px}
 
 /* 포트폴리오 */
 .works{background:var(--paper)}
+.works-more{margin-top:48px;text-align:center}
+.sec-sub{margin-top:10px;font-size:15px;color:var(--muted)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 16px;border-radius:999px;cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -361,11 +363,11 @@ footer a:hover{color:#ecebe7}
         <div>
           <p class="eyebrow">Portfolio</p>
           <h2>제로디자인 공간모음</h2>
+          <p class="sec-sub">제로디자인이 완성한 공간을 소개합니다.</p>
         </div>
-        <a class="more" href="https://blog.naver.com/hanssem-zero" target="_blank" rel="noopener">블로그에서 더 보기 →</a>
       </div>
-      <div class="filters" id="filters" role="group" aria-label="공간 종류"></div>
       <div class="grid" id="grid"></div>
+      <p class="works-more"><a class="btn ghost" href="https://blog.naver.com/hanssem-zero" target="_blank" rel="noopener">더 많은 공간모음 보러가기 <span class="arr">→</span></a></p>
     </div>
   </section>
 
@@ -590,7 +592,7 @@ footer a:hover{color:#ecebe7}
       +(REVIEWS.length>=5?'':PROMISES.map(function(r){return '<article class="rv pm"><div class="no">'+esc(r.no)+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.text)+'</p></article>'}).join(''));
     rvTrack.innerHTML=rvHtml+rvHtml.replace(/<article class="rv/g,'<article aria-hidden="true" class="rv');
   }
-  var grid=document.getElementById('grid'),filters=document.getElementById('filters'),works=[];
+  var grid=document.getElementById('grid'),works=[];
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function src(p){p=String(p||'');return p.charAt(0)==='/'&&location.protocol!=='file:'?p:p.replace(/^\//,'')}
   // 큰 사진은 Netlify가 자동으로 줄여서 빨리 보여줘요. (실패하면 원본 사진을 보여줌)
@@ -600,19 +602,10 @@ footer a:hover{color:#ecebe7}
   function render(list){
     works=list.filter(function(w){return w&&w.title&&w.image});
     grid.innerHTML=works.length?works.map(function(w,i){
-      var label=w.size?esc(w.size):esc(CATS[w.category]||'');
       return '<a class="card" href="work.html?n='+encodeURIComponent(w.title)+'" data-i="'+i+'" data-k="'+esc(w.category)+'"><div class="card-img"><div class="ph"><img src="'+esc(fit(w.image,900))+'" data-orig="'+esc(src(w.image))+'" alt="'+esc(w.title)+'" loading="lazy"></div></div>'+
-        '<h3>'+esc(w.title)+' <span class="py">'+label+'</span></h3><div class="tags">'+(w.location?'<span>'+esc(w.location)+'</span>':'')+(w.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div></a>';
+        '<h3>'+esc(w.title)+'</h3></a>';
     }).join(''):'<p class="empty">포트폴리오를 준비하고 있어요.</p>';
-    var used=[];works.forEach(function(w){if(CATS[w.category]&&used.indexOf(w.category)<0)used.push(w.category)});
-    filters.innerHTML='<button type="button" aria-pressed="true" data-f="all">전체</button>'+Object.keys(CATS).filter(function(k){return used.indexOf(k)>=0}).map(function(k){return '<button type="button" aria-pressed="false" data-f="'+k+'">'+CATS[k]+'</button>'}).join('');
-    filters.hidden=used.length<2;
   }
-  filters.addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b)return;
-    filters.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
-    var f=b.dataset.f;grid.querySelectorAll('.card').forEach(function(c){c.hidden=!(f==='all'||c.dataset.k===f)});
-  });
   render(FALLBACK);
   fetch('works.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&Array.isArray(d.items))render(d.items)}).catch(function(){});
 

@@ -358,7 +358,7 @@ footer a:hover{color:#ecebe7}
     if(i<0){notFound();return}
     var w=works[i];
     var pics=[w.image].concat((w.gallery||[]).map(function(g){return typeof g==='string'?g:g&&g.photo}).filter(Boolean));
-    var meta=[CATS[w.category],w.location,w.size].filter(Boolean).map(function(t){return '<span>'+esc(t)+'</span>'}).join('');
+    var meta=[w.location,w.size].filter(Boolean).map(function(t){return '<span>'+esc(t)+'</span>'}).join('');
     var tags=(w.tags||[]).filter(Boolean);
     var prev=works[i-1],next=works[i+1];
     document.title=w.title+' | 제로디자인 × 한샘';
