@@ -1,9 +1,20 @@
 {
-  "title": "월넛 포인트 욕실",
+  "title": "수원 삼성아파트",
   "category": "욕실",
-  "image": "bath-3.jpg",
-  "summary": "타원 거울과 월넛 수납장으로 포인트를 준 욕실입니다.",
-  "gallery": [],
+  "image": "/uploads/5-4-.jpg",
+  "summary": "",
+  "gallery": [
+    "/uploads/5-11-.jpg",
+    "/uploads/5-2-.jpg",
+    "/uploads/5-1-.jpg",
+    "/uploads/5-6-.jpg",
+    "/uploads/5-8-.jpg",
+    "/uploads/5-9-.jpg",
+    "/uploads/5-10-.jpg",
+    "/uploads/5-13-.jpg",
+    "/uploads/5-14-.jpg",
+    "/uploads/5-15-.jpg"
+  ],
   "more": {
     "size": "",
     "location": "",
