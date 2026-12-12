@@ -1,92 +1,147 @@
 {
   "items": [
     {
-      "size": "",
-      "summary": "밝은 톤 상하부장과 넉넉한 아일랜드로 동선을 정리한 주방입니다.",
-      "gallery": [
-        "/uploads/스크린샷-2026-11-29-022531.png",
-        "/uploads/스크린샷-2026-11-29-022602.png",
-        "/uploads/스크린샷-2026-11-29-022619.png"
-      ],
-      "location": "",
-      "title": "화이트 아일랜드 주방",
-      "tags": [
-        "화이트",
-        "아일랜드"
-      ],
-      "link": "",
-      "image": "/uploads/스크린샷-2026-11-29-020734.png",
-      "category": "whole"
-    },
-    {
-      "size": "",
-      "summary": "곡선 거울과 웜그레이 톤으로 부드럽게 마감한 욕실입니다.",
-      "gallery": [],
-      "location": "",
-      "title": "라운드 세면대 욕실",
-      "tags": [
-        "웜그레이",
-        "건식 욕실"
-      ],
-      "link": "",
-      "image": "bath-1.jpg",
-      "category": "bath"
-    },
-    {
-      "size": "",
+      "title": "동탄 모아미래도",
+      "category": "storage",
+      "image": "/uploads/3-2-.jpg",
       "summary": "간접조명을 더한 오픈형 드레스룸 수납입니다.",
-      "gallery": [],
+      "gallery": [
+        "/uploads/3-18-.jpg",
+        "/uploads/3-2-.jpg",
+        "/uploads/3-1-.jpg",
+        "/uploads/3-4-.jpg",
+        "/uploads/3-6-.jpg",
+        "/uploads/3-7-.jpg",
+        "/uploads/3-9-.jpg",
+        "/uploads/3-10-.jpg",
+        "/uploads/3-12-.jpg",
+        "/uploads/3-13-.jpg",
+        "/uploads/3-14-.jpg"
+      ],
+      "size": "",
       "location": "",
-      "title": "드레스룸 수납",
       "tags": [
         "워크인",
         "간접조명"
       ],
-      "link": "",
-      "image": "storage-1.jpg",
-      "category": "storage"
+      "link": ""
     },
     {
-      "size": "",
-      "summary": "스톤 아일랜드에 원목 식탁을 이어 붙인 다이닝 주방입니다.",
-      "gallery": [],
-      "location": "",
-      "title": "오크 다이닝 주방",
-      "tags": [
-        "내추럴 오크",
-        "스톤"
+      "title": "동탄 우미린풍경재",
+      "category": "bath",
+      "image": "/uploads/2-6-.jpg",
+      "summary": "",
+      "gallery": [
+        "/uploads/2-1-.jpg",
+        "/uploads/2-2-.jpg",
+        "/uploads/2-3-.jpg",
+        "/uploads/2-4-.jpg",
+        "/uploads/2-6-.jpg",
+        "/uploads/2-7-.jpg",
+        "/uploads/2-8-.jpg",
+        "/uploads/2-9-.jpg",
+        "/uploads/2-10-.jpg",
+        "/uploads/2-11-.jpg",
+        "/uploads/2-12-.jpg",
+        "/uploads/2-14-.jpg",
+        "/uploads/2-15-.jpg",
+        "/uploads/2-16-.jpg",
+        "/uploads/2-17-.jpg",
+        "/uploads/2-20-.jpg"
       ],
-      "link": "",
-      "image": "kitchen-2.jpg",
-      "category": "kitchen"
-    },
-    {
       "size": "",
-      "summary": "타원 거울과 월넛 수납장으로 포인트를 준 욕실입니다.",
-      "gallery": [],
       "location": "",
-      "title": "월넛 포인트 욕실",
       "tags": [
-        "월넛",
-        "핑크 베이지"
+        "웜그레이",
+        "건식 욕실"
       ],
-      "link": "",
-      "image": "bath-3.jpg",
-      "category": "bath"
+      "link": ""
     },
     {
+      "title": "수원 단독주택",
+      "category": "whole",
+      "image": "/uploads/1-2-.jpg",
+      "summary": "",
+      "gallery": [
+        "/uploads/1-1-.jpg",
+        "/uploads/1-2-.jpg",
+        "/uploads/1-3-.jpg",
+        "/uploads/1-4-.jpg",
+        "/uploads/1-5-.jpg",
+        "/uploads/1-6-.jpg",
+        "/uploads/1-7-.jpg",
+        "/uploads/1-8-.jpg",
+        "/uploads/1-9-.jpg",
+        "/uploads/1-10-.jpg",
+        "/uploads/1-11-.jpg"
+      ],
       "size": "",
-      "summary": "원목 격자문으로 거실 한 면을 채운 벽면 수납입니다.",
-      "gallery": [],
       "location": "",
-      "title": "거실 책장 수납",
+      "tags": [
+        "화이트",
+        "아일랜드"
+      ],
+      "link": ""
+    },
+    {
+      "title": "안양 단독주택",
+      "category": "storage",
+      "image": "/uploads/07_kitchen_tall.jpg",
+      "summary": "",
+      "gallery": [
+        "/uploads/01_living_tv.jpg",
+        "/uploads/03_living_sofa.jpg",
+        "/uploads/04_living_hall.jpg",
+        "/uploads/05_kitchen_sink.jpg",
+        "/uploads/06_kitchen_island.jpg",
+        "/uploads/07_kitchen_tall.jpg",
+        "/uploads/08_hallway.jpg",
+        "/uploads/09_hallway_arch.jpg",
+        "/uploads/10_entrance.jpg",
+        "/uploads/11_stairs.jpg",
+        "/uploads/12_bedroom_wood.jpg",
+        "/uploads/13_bedroom_closet.jpg",
+        "/uploads/14_bedroom_wardrobe.jpg",
+        "/uploads/15_wardrobe_open.jpg",
+        "/uploads/16_bath_vanity.jpg",
+        "/uploads/17_bath_tub.jpg",
+        "/uploads/18_bath_shower.jpg"
+      ],
+      "size": "",
+      "location": "",
       "tags": [
         "원목",
         "벽면 수납"
       ],
-      "link": "",
-      "image": "storage-2.jpg",
-      "category": "storage"
+      "link": ""
+    },
+    {
+      "title": "오크 다이닝 주방",
+      "category": "kitchen",
+      "image": "kitchen-2.jpg",
+      "summary": "스톤 아일랜드에 원목 식탁을 이어 붙인 다이닝 주방입니다.",
+      "gallery": [],
+      "size": "",
+      "location": "",
+      "tags": [
+        "내추럴 오크",
+        "스톤"
+      ],
+      "link": ""
+    },
+    {
+      "title": "월넛 포인트 욕실",
+      "category": "bath",
+      "image": "bath-3.jpg",
+      "summary": "타원 거울과 월넛 수납장으로 포인트를 준 욕실입니다.",
+      "gallery": [],
+      "size": "",
+      "location": "",
+      "tags": [
+        "월넛",
+        "핑크 베이지"
+      ],
+      "link": ""
     }
   ]
 }
